@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zarina Boutique Cakes</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* БАЗОВЫЕ СТИЛИ И ЦВЕТА ИЗ ЛОГОТИПА */
+        :root {
+            --bg-color: #FDF3F5;
+            --header-bg: #879C71;
+            --header-btn-bg: rgba(255, 255, 255, 0.2);
+            --accent-pink: #DE7E7B;
+            --accent-gold: #CBA461;
+            --text-main: #2D3328;
+            --text-light: #8A9681;
+            --card-bg: #FFFFFF;
+            --soft-green: #F0F4ED;
+        }
+
+        /* 1. Главный шрифт для всего приложения - современный Montserrat */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* 2. Элегантный шрифт для всех заголовков - Playfair Display */
+        h1,
+        h2,
+        h3,
+        h4,
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+            /* Добавляем немного воздуха между буквами для лоска */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 90px;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ВЕРХНИЙ БАР (HEADER) */
+        .main-header {
+            background-color: var(--header-bg);
+            padding: 24px 20px 24px 20px;
+            border-radius: 0 0 32px 32px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(135, 156, 113, 0.2);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .location-block {
+            cursor: pointer;
+        }
+
+        .location-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .location-current {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .icon-btn-green {
+            background: var(--header-btn-bg);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            border: 2px solid var(--header-bg);
+        }
+
+        .header-bottom {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* =========================================
+   РАЗДЕЛ ЧАТА
+   ========================================= */
+        #chat {
+            padding: 0;
+            height: 100vh;
+            flex-direction: column;
+            background-color: var(--bg-color);
+            display: none;
+            /* Скрываем по умолчанию */
+        }
+
+        #chat.active {
+            display: flex;
+            /* Включаем flex только когда раздел активен */
+        }
+
+        /* Шапка чата */
+        .chat-header {
+            background: white;
+            padding: 20px 20px 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(135, 156, 113, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-radius: 0 0 24px 24px;
+        }
+
+        .chat-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .chat-header-info h2 {
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .chat-header-info p {
+            font-size: 12px;
+            color: var(--header-bg);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .online-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #879C71;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Зона сообщений */
+        .chat-messages {
+            flex-grow: 1;
+            padding: 20px 20px 140px 20px;
+            /* Отступ снизу для поля ввода и меню */
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chat-date {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin: 8px 0;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            max-width: 80%;
+        }
+
+        .message.received {
+            align-self: flex-start;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .message.received .message-bubble {
+            background: white;
+            color: var(--text-main);
+            border-radius: 20px 20px 20px 4px;
+            border: 1px solid rgba(135, 156, 113, 0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .message.sent .message-bubble {
+            background: var(--header-bg);
+            color: white;
+            border-radius: 20px 20px 4px 20px;
+            box-shadow: 0 4px 12px rgba(135, 156, 113, 0.2);
+        }
+
+        .message-time {
+            font-size: 10px;
+            margin-top: 4px;
+            color: var(--text-light);
+        }
+
+        .message.sent .message-time {
+            text-align: right;
+        }
+
+        /* Зона ввода сообщения */
+        .chat-input-wrapper {
+            position: fixed;
+            bottom: 80px;
+            /* Над нижним меню */
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            background: linear-gradient(to top, var(--bg-color) 70%, rgba(253, 243, 245, 0) 100%);
+            z-index: 15;
+        }
+
+        /* Быстрые ответы */
+        .quick-replies {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .quick-replies::-webkit-scrollbar {
+            display: none;
+        }
+
+        .quick-reply-btn {
+            background: white;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .chat-input-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 24px;
+            padding: 6px 6px 6px 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(135, 156, 113, 0.1);
+        }
+
+        .chat-input-box input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-family: 'Montserrat', sans-serif;
+            background: transparent;
+        }
+
+        .chat-input-box input::placeholder {
+            color: #A0A0A0;
+        }
+
+        .chat-attach-btn {
+            color: #A0A0A0;
+            font-size: 22px;
+            background: none;
+            border: none;
+            padding: 4px;
+            margin-right: 8px;
+        }
+
+        .chat-send-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--header-bg);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(135, 156, 113, 0.3);
+        }
+
+        /* =========================================
+   СОВРЕМЕННОЕ ИЗБРАННОЕ (СВАЙП + НОВАЯ КНОПКА)
+   ========================================= */
+        /* =========================================
+           ЗАГОЛОВКИ СТРАНИЦ (Избранное, Корзина)
+           ========================================= */
+        .page-header {
+            padding: 30px 20px 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header h2 {
+            font-size: 26px;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1;
+        }
+
+        .page-header .items-count {
+            background: var(--soft-green);
+            color: var(--header-bg);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .favorites-list {
+            padding: 0 20px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-x: hidden;
+            /* Важно для свайпа */
+        }
+
+        /* Контейнер для реализации свайпа */
+        .favorite-swipe-wrapper {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            /* Скрываем красную кнопку за пределами */
+        }
+
+        /* Красный фон с урной (появляется при свайпе) */
+        .favorite-delete-action {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            /* Ширина зоны удаления */
+            background: #FF3B30;
+            /* Стандартный красный цвет удаления iOS */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            z-index: 1;
+            border-radius: 0 24px 24px 0;
+        }
+
+        /* Сама карточка товара (сдвигается влево) */
+        .favorite-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 12px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(135, 156, 113, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            gap: 14px;
+            z-index: 2;
+            /* Карточка лежит поверх красного фона */
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            /* Плавная анимация возврата */
+            background: var(--card-bg);
+        }
+
+        /* Класс, который добавляется JS при сдвиге */
+        .favorite-item.swiped-left {
+            transform: translateX(-100px);
+            /* Сдвигаем на ширину красной кнопки */
+        }
+
+        /* Фото */
+        .favorite-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #fdfdfd;
+        }
+
+        .favorite-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Информация */
+        .favorite-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .favorite-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .favorite-variant {
+            font-size: 12px;
+            color: #A0A0A0;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        /* Нижний ряд с ценой и новой кнопкой */
+        .favorite-actions-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .favorite-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* НОВАЯ ЭЛЕГАНТНАЯ КНОПКА "В КОРЗИНУ" */
+        .btn-add-to-cart-text {
+            background: transparent;
+            border: none;
+            color: var(--accent-pink);
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: rgba(222, 126, 123, 0.1);
+            /* Очень легкий розовый фон */
+        }
+
+        .btn-add-to-cart-text:active {
+            background: var(--accent-pink);
+            color: white;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            background: white;
+            border-radius: 14px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+        }
+
+        .search-bar i {
+            font-size: 20px;
+            color: #A0A0A0;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            margin-left: 10px;
+            font-size: 15px;
+            height: 48px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .search-bar input::placeholder {
+            color: #A0A0A0;
+            font-weight: 400;
+        }
+
+        .filter-btn {
+            background: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            color: var(--header-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .categories {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+            /* Прячет скроллбар в Firefox */
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Прячет скроллбар в Chrome/Safari */
+
+        /* ГЛАВНАЯ СТРАНИЦА */
+
+        .banner {
+            /* Ставим baner1.jpg на фон и делаем плавный переход цвета для читаемости текста */
+            background: linear-gradient(to right, rgba(253, 243, 245, 0.95) 0%, rgba(253, 243, 245, 0.1) 100%), url('baner1.jpg') center/cover no-repeat;
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(222, 126, 123, 0.15);
+            min-height: 140px;
+            /* Чтобы баннер не был слишком узким */
+        }
+
+        .banner h2 {
+            font-weight: 700;
+            font-size: 26px;
+            margin-bottom: 4px;
+            color: var(--accent-pink);
+        }
+
+        /* СЕТКА ТОВАРОВ */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 0 16px 40px 16px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(135, 156, 113, 0.1);
+            height: 100%;
+            /* Чтобы все карточки в ряду были одной высоты */
+        }
+
+        .product-card:active {
+            transform: scale(0.97);
+        }
+
+        /* ФОТО ТОВАРА */
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            /* Гарантирует одинаковые фото */
+            background: #fdfdfd;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* СТЕКЛЯННЫЙ ТЕГ РЕЙТИНГА */
+        .product-rating-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            color: var(--text-main);
+        }
+
+        /* СЕРДЕЧКО */
+        .wishlist-btn-small {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            color: var(--accent-pink);
+            cursor: pointer;
+        }
+
+        /* ИНФО ТОВАРА */
+        /* ИНФО И КНОПКА КУПИТЬ */
+        .product-details-mini {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            /* Растягивает блок, чтобы кнопки были на одном уровне */
+        }
+
+        .product-name-mini {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            line-height: 1.3;
+            /* Ограничение текста в 2 строки */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 36px;
+        }
+
+        .product-price-mini {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--accent-pink);
+            margin-bottom: 12px;
+        }
+
+        .buy-btn-mini {
+            width: 100%;
+            background-color: var(--soft-green);
+            color: var(--header-bg);
+            border: 1px solid rgba(135, 156, 113, 0.2);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: auto;
+            /* Прижимает кнопку к низу, если названия разной длины */
+        }
+
+        .buy-btn-mini:active {
+            background-color: var(--header-bg);
+            color: white;
+            transform: scale(0.96);
+        }
+
+        .buy-btn-mini i {
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--header-bg);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.2s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        /* КАТЕГОРИИ */
+        .categories-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .categories-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .see-all {
+            color: var(--header-bg);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .category-icon {
+            width: 64px;
+            height: 64px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            color: var(--accent-pink);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--bg-color);
+        }
+
+        .category-item span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* КАРТОЧКА ТОВАРА НА ГЛАВНОЙ */
+        .product-card-mini {
+            background: white;
+            padding: 16px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            margin-bottom: 12px;
+        }
+
+        .product-info-mini h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        /* СТРАНИЦА ТОВАРА */
+        #product-details {
+            padding: 0;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .product-header-nav {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .round-btn {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--header-bg);
+        }
+
+        .product-gallery {
+            background: var(--bg-color);
+            border-radius: 0 0 32px 32px;
+        }
+
+        /* СТИЛИ ПРОФИЛЯ */
+        .profile-header {
+            background: linear-gradient(135deg, var(--header-bg) 0%, #6d8156 100%);
+            padding: 40px 20px;
+            border-radius: 0 0 32px 32px;
+            text-align: center;
+            color: white;
+            margin: -20px -20px 20px -20px;
+            /* Компенсация padding секции */
+            box-shadow: 0 10px 20px rgba(135, 156, 113, 0.2);
+        }
+
+        .profile-avatar-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 16px;
+        }
+
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+            animation: pulseAvatar 2s infinite alternate;
+        }
+
+        @keyframes pulseAvatar {
+            from {
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            }
+
+            to {
+                transform: scale(1.05);
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-status {
+            font-size: 13px;
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .profile-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(135, 156, 113, 0.05);
+        }
+
+        .menu-item:active {
+            transform: translateX(10px);
+            background: var(--soft-green);
+        }
+
+        .menu-item i {
+            font-size: 22px;
+            color: var(--header-bg);
+        }
+
+        .menu-item .chevron {
+            margin-left: auto;
+            color: #CCC;
+            font-size: 18px;
+        }
+
+        .logout-btn {
+            margin-top: 20px;
+            color: #DE7E7B;
+            border: 1px solid #FDE8E8;
+            background: #FFF5F5;
+        }
+
+        /* ГАЛЕРЕЯ ТОВАРА */
+        .main-image-container {
+            width: 100%;
+            height: 300px;
+            /* Фиксированная высота как на фото */
+            overflow: hidden;
+            background: #f9f9f9;
+        }
+
+        .main-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Фото не растягивается, а аккуратно заполняет блок */
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            overflow-x: auto;
+        }
+
+        .thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumb.active {
+            border-color: var(--header-bg);
+            /* Ваш болотовый цвет для активного фото */
+        }
+
+        /* Иконка видео поверх миниатюры */
+        .video-thumb i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-thumb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 12px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid transparent;
+            background: white;
+        }
+
+        .thumb.active {
+            border-color: var(--header-bg);
+        }
+
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .product-meta .rating {
+            color: var(--accent-gold);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--accent-pink);
+        }
+
+        .seller-block {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #F0F0F0;
+            padding-bottom: 20px;
+        }
+
+        .seller-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            margin-right: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .seller-info {
+            flex-grow: 1;
+        }
+
+        .seller-name {
+            font-weight: 700;
+            font-size: 15px;
+            display: block;
+            color: var(--text-main);
+        }
+
+        .seller-role {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .seller-actions .round-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--soft-green);
+            box-shadow: none;
+            margin-left: 8px;
+            color: var(--header-bg);
+        }
+
+        .description h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .description p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .read-more {
+            color: var(--header-bg);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .weight-selector h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .weight-options {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .weight-btn {
+            padding: 10px 20px;
+            border: 1px solid #E0E0E0;
+            background: white;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: 0.2s;
+        }
+
+        .weight-btn.active {
+            background: var(--header-bg);
+            color: white;
+            border-color: var(--header-bg);
+        }
+
+        .checkout-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px 24px 0 0;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -4px 25px rgba(135, 156, 113, 0.08);
+            z-index: 100;
+        }
+
+        .price-label {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .price-sum {
+            font-size: 22px;
+            font-weight: 800;
+            display: block;
+            margin-top: 2px;
+            color: var(--accent-pink);
+        }
+
+        .btn-cart {
+            background: var(--header-bg);
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* НИЖНЕЕ МЕНЮ */
+        /* =========================================
+           НИЖНЕЕ МЕНЮ (СОВРЕМЕННЫЙ ДИЗАЙН)
+           ========================================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            /* Эффект матового стекла */
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px 24px 0 0;
+            display: flex;
+            justify-content: space-between; /* Равномерно распределяет 5 иконок */
+            padding: 12px 15px 24px 15px; 
+            box-shadow: 0 -4px 30px rgba(135, 156, 113, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 90;
+        }
+
+        .nav-item {
+            position: relative;
+            text-align: center;
+            color: #B0B8AA;
+            cursor: pointer;
+            font-size: 11px; /* Чуть меньше шрифт, чтобы влезло 5 пунктов */
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Анимация при нажатии */
+        .nav-item.active {
+            color: var(--header-bg);
+            transform: translateY(-2px);
+        }
+
+        .nav-item i {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.active i {
+            transform: scale(1.15); /* Иконка чуть увеличивается */
+        }
+
+        /* Красивый розовый счетчик (бэдж) для корзины */
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -6px;
+            background: var(--accent-pink);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(222, 126, 123, 0.4);
+            z-index: 2;
+        }
+        /* =========================================
+           РАЗДЕЛ КОРЗИНЫ (СОВРЕМЕННЫЙ ДИЗАЙН)
+           ========================================= */
+        .cart-list {
+            padding: 0 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 12px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(135, 156, 113, 0.08);
+            border: 1px solid rgba(255,255,255,0.5);
+            gap: 14px;
+            position: relative;
+        }
+
+        .cart-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #fdfdfd;
+        }
+
+        .cart-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-variant {
+            font-size: 12px;
+            color: #A0A0A0;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .cart-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--accent-pink);
+        }
+
+        /* Элегантные кнопки количества (+ / -) */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            background: var(--soft-green);
+            border-radius: 12px;
+            padding: 4px;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            background: white;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--header-bg);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .qty-btn:active {
+            transform: scale(0.9);
+        }
+
+        .qty-num {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            min-width: 16px;
+            text-align: center;
+        }
+
+        /* Блок итогов (Чек) */
+        .order-summary-box {
+            background: white;
+            margin: 0 20px 100px 20px; /* Отступ снизу для меню */
+            padding: 24px 20px;
+            border-radius: 28px;
+            box-shadow: 0 8px 24px rgba(135, 156, 113, 0.08);
+            border: 1px solid rgba(135, 156, 113, 0.1);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .summary-row.total {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(135, 156, 113, 0.3);
+            font-size: 18px;
+            color: var(--text-main);
+            font-weight: 800;
+            align-items: center;
+        }
+
+        .summary-total-price {
+            color: var(--accent-pink);
+            font-size: 20px;
+        }
+
+        .btn-checkout-large {
+            width: 100%;
+            background: var(--header-bg);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(135, 156, 113, 0.3);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-checkout-large:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 10px rgba(135, 156, 113, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="main-header" class="main-header">
+        <div class="header-top">
+            <div class="location-block" onclick="openLocationMap()">
+                <span class="location-label">Локация</span>
+                <div class="location-current">
+                    <i class="ph-fill ph-map-pin"></i>
+                    <span id="user-location-text">Самарканд</span>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-btn-green">
+                    <i class="ph ph-shopping-cart"></i>
+                </button>
+                <button class="icon-btn-green">
+                    <i class="ph ph-bell"></i>
+                    <div class="notification-dot"></div>
+                </button>
+            </div>
+        </div>
+
+        <div class="header-bottom">
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" placeholder="Найти сладкое...">
+            </div>
+            <button class="filter-btn">
+                <i class="ph ph-faders"></i>
+            </button>
+        </div>
+    </header>
+
+    <div id="home" class="section active">
+
+        <div class="banner">
+            <div>
+
+
+                <h2
+                    style="font-weight: 700; font-size: 26px; margin-bottom: 8px; color: var(--accent-pink); line-height: 1.1;">
+                    Торт вашей<br>мечты</h2>
+
+                <p
+                    style="font-size: 13px; color: var(--text-main); margin-bottom: 18px; font-weight: 500; opacity: 0.85; line-height: 1.4;">
+                    Выберите любимый вкус и декор, <br>а мы создадим сладкий шедевр.
+                </p>
+
+                <button class="btn-primary" style="box-shadow: 0 4px 12px rgba(135, 156, 113, 0.3);">
+                    Создать торт
+                </button>
+            </div>
+        </div>
+
+        <div class="categories-header">
+            <h3>Выбрать торт</h3>
+            <a href="#" class="see-all">Все</a>
+        </div>
+
+        <div class="categories">
+            <div class="category-item">
+                <div class="category-icon"
+                    style="background-image: url('bento-icon.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-gold);">
+                </div>
+                <span>Бенто</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon"
+                    style="background-image: url('byher-icon.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-gold);">
+                </div>
+                <span>Для неё</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon"
+                    style="background-image: url('byhim-icon.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-gold);">
+                </div>
+                <span>Для него</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon"
+                    style="background-image: url('kids-icon.jpg'); background-size: cover; background-position: center; border: 2px solid var(--accent-gold);">
+                </div>
+                <span>Детские</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon"
+                    style="background-image: url('wedding-icon.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-gold);">
+                </div>
+                <span>Ярусные</span>
+            </div>
+            <div class="category-item">
+                <div class="category-icon"
+                    style="background-image: url('cube-icon.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-gold);">
+                </div>
+                <span>Классика</span>
+            </div>
+        </div>
+
+        <div class="categories-header">
+            <h3>В наличии</h3>
+            <a href="#" class="see-all">Все</a>
+        </div>
+
+        <div class="products-grid">
+
+            <div class="product-card">
+                <div class="product-image-container" onclick="openProduct()">
+                    <img src="cake1.jpg" alt="Торт">
+                    <div class="product-rating-tag">
+                        <i class="ph-fill ph-star" style="color: #FFA800;"></i> 4.8
+                    </div>
+                    <button class="wishlist-btn-small" onclick="event.stopPropagation()">
+                        <i class="ph ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-details-mini">
+                    <div class="product-name-mini">Малиновый бархат</div>
+                    <div class="product-price-mini">240 000 сум</div>
+                    <button class="buy-btn-mini" onclick="event.stopPropagation()">
+                        <i class="ph ph-shopping-cart-simple"></i>
+                        Купить
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container" onclick="openProduct()">
+                    <img src="cake2.jpg" alt="Торт">
+                    <div class="product-rating-tag">
+                        <i class="ph-fill ph-star" style="color: #FFA800;"></i> 4.9
+                    </div>
+                    <button class="wishlist-btn-small" onclick="event.stopPropagation()">
+                        <i class="ph ph-heart"></i>
+                    </button>
+                </div>
+                <div class="product-details-mini">
+                    <div class="product-name-mini">Шоколадный трюфель</div>
+                    <div class="product-price-mini">280 000 сум</div>
+                    <button class="buy-btn-mini" onclick="event.stopPropagation()">
+                        <i class="ph ph-shopping-cart-simple"></i>
+                        Купить
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="product-details" class="section">
+
+        <div class="product-header-nav">
+            <button class="round-btn" onclick="closeProduct()"><i class="ph ph-arrow-left"></i></button>
+            <div style="display: flex; gap: 12px;">
+                <button class="round-btn"><i class="ph ph-heart"></i></button>
+                <button class="round-btn"><i class="ph ph-share-network"></i></button>
+            </div>
+        </div>
+
+        <div class="product-gallery">
+            <div class="main-image-container">
+                <img src="cake-main.jpg" id="main-product-img" alt="Малиновый бархат">
+            </div>
+
+            <div class="thumbnails">
+                <div class="thumb active" onclick="changeImage('cake-main.jpg', this)">
+                    <img src="cake-main.jpg" alt="Вид 1">
+                </div>
+                <div class="thumb" onclick="changeImage('cake-side.jpg', this)">
+                    <img src="cake-side.jpg" alt="Вид 2">
+                </div>
+                <div class="thumb" onclick="changeImage('cake-cut.jpg', this)">
+                    <img src="cake-cut.jpg" alt="Разрез">
+                </div>
+            </div>
+        </div>
+
+        <div class="product-info">
+            <div class="product-meta">
+                <span>Торт</span>
+                <span class="rating"><i class="ph-fill ph-star"></i> 4.9</span>
+            </div>
+            <h2 class="product-title">Малиновый бархат</h2>
+
+            <div class="seller-block">
+                <div class="seller-avatar"
+                    style="overflow: hidden; padding: 2px; border: 1px solid var(--accent-gold); background: white;">
+                    <img src="logo.jpg" alt="Zarina Logo"
+                        style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <div class="seller-info">
+                    <span class="seller-name">Zarina Boutique Cakes</span>
+                    <span class="seller-role">Самарканд</span>
+                </div>
+                <div class="seller-actions">
+                    <button class="round-btn"><i class="ph-fill ph-chat-circle-text"></i></button>
+                    <button class="round-btn"><i class="ph-fill ph-phone"></i></button>
+                </div>
+            </div>
+
+            <div class="description">
+                <h3>Описание</h3>
+                <p>Нежный бисквит с прослойкой из свежей малины и воздушного крема на основе маскарпоне. Украшен
+                    съедобными розами... <span class="read-more">Читать далее</span></p>
+            </div>
+
+            <div class="weight-selector">
+                <h3>Выберите вес</h3>
+                <div class="weight-options">
+                    <button class="weight-btn" onclick="selectWeight(this, 120000)">0.5 Кг</button>
+                    <button class="weight-btn active" onclick="selectWeight(this, 240000)">1 Кг</button>
+                    <button class="weight-btn" onclick="selectWeight(this, 360000)">1.5 Кг</button>
+                    <button class="weight-btn" onclick="selectWeight(this, 480000)">2 Кг</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout-bar">
+            <div class="price-total">
+                <span class="price-label">Итого</span>
+                <span class="price-sum" id="total-price">240 000 сум</span>
+            </div>
+            <button class="btn-cart">
+                <i class="ph-fill ph-shopping-bag"></i> В корзину
+            </button>
+        </div>
+    </div>
+
+    </div>
+
+    <nav class="bottom-nav" id="main-bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)">
+            <i class="ph-fill ph-house"></i><span>Главная</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('favorites', this)">
+            <i class="ph-fill ph-heart"></i><span>Избранное</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('cart', this)">
+            <div style="position: relative;">
+                <i class="ph-fill ph-shopping-cart"></i>
+                <div class="cart-badge" id="nav-cart-badge">2</div>
+            </div>
+            <span>Корзина</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('chat', this)">
+            <i class="ph-fill ph-chat-teardrop-dots"></i><span>Чат</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('profile', this)">
+            <i class="ph-fill ph-user"></i><span>Профиль</span>
+        </div>
+    </nav>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function openLocationMap() {
+            tg.showAlert("Здесь откроется Яндекс.Карта для выбора точного адреса в Самарканде.");
+        }
+
+        function switchTab(tabId, navElement = null) {
+            // 1. Скрываем все секции
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+
+            // 2. Показываем нужную секцию
+            const targetSection = document.getElementById(tabId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // 3. Управляем видимостью главного хедера (ДОБАВЛЕНО 'favorites')
+            const mainHeader = document.getElementById('main-header');
+            if (tabId === 'profile' || tabId === 'product-details' || tabId === 'chat' || tabId === 'favorites' || tabId === 'cart') {
+                mainHeader.style.display = 'none';
+            } else {
+                mainHeader.style.display = 'block';
+            }
+
+            // 4. Обновляем активную иконку в нижнем меню
+            if (navElement) {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                navElement.classList.add('active');
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        function openProduct() {
+            document.getElementById('home').classList.remove('active');
+            document.getElementById('main-header').style.display = 'none';
+            document.getElementById('main-bottom-nav').style.display = 'none';
+
+            document.getElementById('product-details').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function closeProduct() {
+            document.getElementById('product-details').classList.remove('active');
+
+            document.getElementById('main-header').style.display = 'block';
+            document.getElementById('main-bottom-nav').style.display = 'flex';
+            document.getElementById('home').classList.add('active');
+        }
+        function changeImage(src, element) {
+            // Меняем путь основной картинки
+            document.getElementById('main-product-img').src = src;
+
+            // Убираем активный класс у всех миниатюр
+            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+
+            // Добавляем активный класс нажатой миниатюре
+            element.classList.add('active');
+        }
+
+        function selectWeight(button, price) {
+            document.querySelectorAll('.weight-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            const formattedPrice = price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+            document.getElementById('total-price').innerText = formattedPrice + " сум";
+        }
+        // =========================================
+        // ЛОГИКА СВАЙПА И ВИБРАЦИИ (СОВРЕМЕННЫЕ ФИШКИ)
+        // =========================================
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let currentSwipeItem = null;
+
+        function handleTouchStart(e) {
+            touchStartX = e.changedTouches[0].screenX;
+            // Закрываем другие открытые свайпы при начале нового
+            document.querySelectorAll('.favorite-item.swiped-left').forEach(item => {
+                if (item !== e.currentTarget) {
+                    item.classList.remove('swiped-left');
+                }
+            });
+        }
+
+        function handleTouchMove(e) {
+            // Можно добавить логику для риал-тайм смещения, 
+            // но для простоты используем определение свайпа по окончании
+        }
+
+        function handleTouchEnd(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            currentSwipeItem = e.currentTarget;
+            handleSwipeGesture();
+        }
+
+        function handleSwipeGesture() {
+            const swipeThreshold = 50; // Минимальное расстояние для считывания свайпа
+            if (touchStartX - touchEndX > swipeThreshold) {
+                // Свайп влево - открываем удаление
+                currentSwipeItem.classList.add('swiped-left');
+                // Легкая вибрация при открытии (если доступно в TG)
+                if (window.Telegram && Telegram.WebApp.HapticFeedback) {
+                    Telegram.WebApp.HapticFeedback.impactOccurred('light');
+                }
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                // Свайп вправо - закрываем
+                currentSwipeItem.classList.remove('swiped-left');
+            }
+        }
+
+        // Функция удаления товара (вызывается при клике на красную урну)
+        function deleteFavoriteItem(deleteButtonElement) {
+            const wrapper = deleteButtonElement.closest('.favorite-swipe-wrapper');
+
+            // Вибрация средней силы при удалении
+            if (window.Telegram && Telegram.WebApp.HapticFeedback) {
+                Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+            }
+
+            // Анимация исчезновения
+            wrapper.style.transition = 'all 0.3s ease';
+            wrapper.style.opacity = '0';
+            wrapper.style.transform = 'translateX(-100%)';
+
+            setTimeout(() => {
+                wrapper.remove();
+                updateFavoritesCount(); // Нужно будет написать функцию обновления счетчика
+            }, 300);
+        }
+
+        // Функция добавления в корзину из избранного
+        function addToCartFromFavorites(buttonElement) {
+            // Успешная вибрация
+            if (window.Telegram && Telegram.WebApp.HapticFeedback) {
+                Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+            }
+
+            // Визуальный отклик кнопки
+            const originalText = buttonElement.innerHTML;
+            buttonElement.innerHTML = '<i class="ph-fill ph-check-circle"></i> Добавлено';
+            buttonElement.style.background = 'var(--soft-green)';
+            buttonElement.style.color = 'var(--header-bg)';
+
+            setTimeout(() => {
+                buttonElement.innerHTML = originalText;
+                buttonElement.style.background = '';
+                buttonElement.style.color = '';
+            }, 2000);
+        }
+    </script>
+    <div id="profile" class="section">
+        <div class="profile-header">
+            <div class="profile-avatar-wrapper">
+                <img src="https://ui-avatars.com/api/?name=Zarina&background=DE7E7B&color=fff" class="profile-avatar"
+                    alt="User">
+            </div>
+            <h2 class="profile-name">Зарина Бутик</h2>
+            <span class="profile-status">Любитель сладостей</span>
+        </div>
+
+        <div class="profile-menu">
+            <div class="menu-item" onclick="tg.showAlert('История заказов пуста')">
+                <i class="ph-fill ph-clock-counter-clockwise"></i>
+                <span>Мои заказы</span>
+                <i class="ph ph-caret-right chevron"></i>
+            </div>
+
+            <div class="menu-item" onclick="switchTab('home', document.querySelector('.nav-item'))">
+                <i class="ph-fill ph-heart"></i>
+                <span>Избранное</span>
+                <i class="ph ph-caret-right chevron"></i>
+            </div>
+
+            <div class="menu-item" onclick="tg.showAlert('Адрес не установлен')">
+                <i class="ph-fill ph-map-pin"></i>
+                <span>Мои адреса</span>
+                <i class="ph ph-caret-right chevron"></i>
+            </div>
+
+            <div class="menu-item" onclick="tg.showAlert('Управление картами скоро появится')">
+                <i class="ph-fill ph-credit-card"></i>
+                <span>Способы оплаты</span>
+                <i class="ph ph-caret-right chevron"></i>
+            </div>
+
+            <div class="menu-item" onclick="tg.showAlert('Настройки будут доступны скоро')">
+                <i class="ph-fill ph-gear"></i>
+                <span>Настройки профиля</span>
+                <i class="ph ph-caret-right chevron"></i>
+            </div>
+
+            <div class="menu-item logout-btn" onclick="tg.close()">
+                <i class="ph-fill ph-sign-out"></i>
+                <span>Выйти из профиля</span>
+            </div>
+        </div>
+    </div>
+    <div id="chat" class="section">
+
+        <div class="chat-header">
+            <div class="chat-avatar">👩‍🍳</div>
+            <div class="chat-header-info">
+                <h2>Поддержка Zarina</h2>
+                <p><span class="online-dot"></span> В сети</p>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages-container">
+            <div class="chat-date">Сегодня</div>
+
+            <div class="message received">
+                <div class="message-bubble">
+                    Здравствуйте! 👋 Добро пожаловать в Zarina Boutique Cakes. Чем я могу вам помочь сегодня?
+                </div>
+                <div class="message-time">10:42</div>
+            </div>
+
+            <div class="message sent">
+                <div class="message-bubble">
+                    Подскажите, за сколько дней нужно делать индивидуальный заказ?
+                </div>
+                <div class="message-time">10:45</div>
+            </div>
+
+            <div class="message received">
+                <div class="message-bubble">
+                    Сложные многоярусные торты лучше заказывать за 3-4 дня. Бенто-торты мы можем приготовить день в
+                    день! 🍰
+                </div>
+                <div class="message-time">10:46</div>
+            </div>
+        </div>
+
+        <div class="chat-input-wrapper">
+            <div class="quick-replies">
+                <button class="quick-reply-btn">Где мой заказ?</button>
+                <button class="quick-reply-btn">Условия доставки</button>
+                <button class="quick-reply-btn">Связаться с шефом</button>
+            </div>
+
+            <div class="chat-input-box">
+                <input type="text" placeholder="Напишите сообщение...">
+                <button class="chat-attach-btn"><i class="ph ph-paperclip"></i></button>
+                <button class="chat-send-btn"><i class="ph-fill ph-paper-plane-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="favorites" class="section">
+        <div class="page-header">
+            <h2>Избранное</h2>
+            <span class="items-count">2 товара</span>
+        </div>
+
+        <div class="favorites-list">
+
+            <div class="favorite-swipe-wrapper">
+                <div class="favorite-delete-action" onclick="deleteFavoriteItem(this)">
+                    <i class="ph-fill ph-trash"></i>
+                </div>
+
+                <div class="favorite-item" onclick="openProduct()" ontouchstart="handleTouchStart(event)"
+                    ontouchmove="handleTouchMove(event)" ontouchend="handleTouchEnd(event)">
+                    <div class="favorite-image">
+                        <img src="cake1.jpg" alt="Торт">
+                    </div>
+                    <div class="favorite-info">
+                        <h3 class="favorite-title">Малиновый бархат</h3>
+                        <p class="favorite-variant">Вес: 2 кг • Ягодный декор</p>
+
+                        <div class="favorite-actions-row">
+                            <div class="favorite-price">240 000 сум</div>
+                            <button class="btn-add-to-cart-text"
+                                onclick="event.stopPropagation(); addToCartFromFavorites(this)">
+                                <i class="ph-fill ph-shopping-bag"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="favorite-swipe-wrapper">
+                <div class="favorite-delete-action" onclick="deleteFavoriteItem(this)">
+                    <i class="ph-fill ph-trash"></i>
+                </div>
+                <div class="favorite-item" onclick="openProduct()" ontouchstart="handleTouchStart(event)"
+                    ontouchmove="handleTouchMove(event)" ontouchend="handleTouchEnd(event)">
+                    <div class="favorite-image">
+                        <img src="cake2.jpg" alt="Торт">
+                    </div>
+                    <div class="favorite-info">
+                        <h3 class="favorite-title">Шоколадный трюфель</h3>
+                        <p class="favorite-variant">Вес: 1.5 кг</p>
+                        <div class="favorite-actions-row">
+                            <div class="favorite-price">280 000 сум</div>
+                            <button class="btn-add-to-cart-text"
+                                onclick="event.stopPropagation(); addToCartFromFavorites(this)">
+                                <i class="ph-fill ph-shopping-bag"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="cart" class="section">
+        
+        <div class="page-header">
+            <h2>Ваша корзина</h2>
+            <button style="background: none; border: none; color: #A0A0A0; font-size: 24px; cursor: pointer;">
+                <i class="ph ph-trash"></i>
+            </button>
+        </div>
+
+        <div class="cart-list">
+            
+            <div class="cart-item">
+                <div class="cart-image">
+                    <img src="cake1.jpg" alt="Торт">
+                </div>
+                <div class="cart-info">
+                    <h3 class="cart-title">Малиновый бархат</h3>
+                    <p class="cart-variant">Вес: 2 кг</p>
+                    <div class="cart-price-row">
+                        <div class="cart-price">240 000 сум</div>
+                        <div class="quantity-control">
+                            <button class="qty-btn"><i class="ph ph-minus"></i></button>
+                            <span class="qty-num">1</span>
+                            <button class="qty-btn"><i class="ph ph-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-item">
+                <div class="cart-image">
+                    <img src="cake2.jpg" alt="Торт">
+                </div>
+                <div class="cart-info">
+                    <h3 class="cart-title">Шоколадный трюфель</h3>
+                    <p class="cart-variant">Вес: 1.5 кг</p>
+                    <div class="cart-price-row">
+                        <div class="cart-price">280 000 сум</div>
+                        <div class="quantity-control">
+                            <button class="qty-btn"><i class="ph ph-minus"></i></button>
+                            <span class="qty-num">1</span>
+                            <button class="qty-btn"><i class="ph ph-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="order-summary-box">
+            <div class="summary-row">
+                <span>Товары (2)</span>
+                <span>520 000 сум</span>
+            </div>
+            <div class="summary-row">
+                <span>Доставка</span>
+                <span>По тарифам Яндекс</span>
+            </div>
+            
+            <div class="summary-row total">
+                <span>Итого к оплате</span>
+                <span class="summary-total-price">520 000 сум</span>
+            </div>
+
+            <button class="btn-checkout-large" onclick="tg.showAlert('Переход к оформлению заказа...')">
+                Оформить заказ <i class="ph-fill ph-arrow-right"></i>
+            </button>
+        </div>
+
+    </div>
+</body>
+
+</html>
