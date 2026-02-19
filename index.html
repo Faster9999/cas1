@@ -1237,6 +1237,223 @@
             align-items: center;
             gap: 10px;
         }
+        /* =========================================
+           ИНДИВИДУАЛЬНЫЙ ЗАКАЗ (КОНФИГУРАТОР)
+           ========================================= */
+        #custom-order {
+            padding: 0;
+            background: var(--bg-color);
+            min-height: 100vh;
+        }
+
+        .wizard-header {
+            background: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 4px 15px rgba(135, 156, 113, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .wizard-header h2 {
+            font-size: 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text-main);
+            flex-grow: 1;
+        }
+
+        /* Прогресс-бар шагов */
+        .progress-container {
+            padding: 20px;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            background: rgba(135, 156, 113, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--header-bg);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        /* Контейнеры шагов */
+        .wizard-step {
+            display: none;
+            padding: 0 20px 100px 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .wizard-step.active {
+            display: block;
+        }
+
+        .step-title {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: var(--accent-pink);
+        }
+
+        /* Карточки выбора (Радио-кнопки) */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .options-grid.single-col {
+            grid-template-columns: 1fr;
+        }
+
+        .option-card {
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-card:active {
+            transform: scale(0.97);
+        }
+
+        .option-card.active {
+            border-color: var(--header-bg);
+            background: var(--soft-green);
+        }
+
+        .option-icon {
+            font-size: 32px;
+        }
+
+        .option-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .option-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.3;
+        }
+
+        /* Шаг 4: Текстовое поле и загрузка фото */
+        .custom-textarea {
+            width: 100%;
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 14px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            resize: none;
+            height: 120px;
+            margin-bottom: 16px;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+        }
+
+        .custom-textarea:focus {
+            border: 1px solid var(--accent-gold);
+        }
+
+        .file-upload-box {
+            border: 2px dashed rgba(135, 156, 113, 0.4);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            color: var(--header-bg);
+            transition: 0.2s;
+        }
+
+        .file-upload-box:active {
+            background: var(--soft-green);
+        }
+
+        .file-upload-box i {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .file-upload-box span {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Нижняя панель навигации */
+        .wizard-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 24px 24px 0 0;
+            box-shadow: 0 -4px 25px rgba(135, 156, 113, 0.08);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .btn-wizard {
+            flex-grow: 1;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .btn-wizard.next {
+            background: var(--header-bg);
+            color: white;
+            box-shadow: 0 4px 15px rgba(135, 156, 113, 0.3);
+        }
+        
+        .btn-wizard.next:active {
+            transform: translateY(2px);
+        }
+
+        .btn-wizard.back {
+            background: var(--soft-green);
+            color: var(--header-bg);
+            flex-grow: 0;
+            width: 54px;
+        }
 
         /* НИЖНЕЕ МЕНЮ */
         /* =========================================
@@ -1311,6 +1528,132 @@
             border: 2px solid white;
             box-shadow: 0 2px 6px rgba(222, 126, 123, 0.4);
             z-index: 2;
+        }
+        /* =========================================
+           ВНУТРЕННИЕ СТРАНИЦЫ: ПРЕМИАЛЬНЫЙ ДИЗАЙН
+           ========================================= */
+
+        /* Табы для страницы заказов (В стиле iOS) */
+        .orders-tabs {
+            display: flex;
+            background: rgba(135, 156, 113, 0.08); /* Очень мягкий зеленый фон */
+            border-radius: 16px;
+            margin: 0 20px 24px 20px;
+            padding: 4px;
+        }
+
+        .order-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-light);
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .order-tab.active {
+            background: white;
+            color: var(--accent-pink);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Легкая тень у активной вкладки */
+        }
+
+        /* Карточки адресов и карт */
+        .info-card {
+            background: white;
+            border-radius: 24px; /* Современное сильное скругление */
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin: 0 20px 16px 20px;
+            box-shadow: 0 8px 24px rgba(135, 156, 113, 0.06); /* Парящая тень */
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .info-card:active {
+            transform: scale(0.98);
+        }
+
+        .info-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px; /* Форма "скверкл" (квадрат с круглыми углами) */
+            background: linear-gradient(135deg, var(--soft-green) 0%, #e1e8db 100%);
+            color: var(--header-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .info-card-text {
+            flex-grow: 1;
+        }
+        
+        .info-card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .info-card-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Кнопка "Добавить" */
+        .btn-add-new {
+            margin: 0 20px 24px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--header-bg);
+            border: 2px dashed rgba(135, 156, 113, 0.3);
+            padding: 18px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .btn-add-new:active {
+            background: var(--soft-green);
+            border-color: var(--header-bg);
+            transform: scale(0.98);
+        }
+
+        /* Настройки (Тумблеры и пункты меню) */
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(135, 156, 113, 0.1); /* Нежный зеленый разделитель */
+            font-size: 15px;
+            color: var(--text-main);
+            transition: opacity 0.2s;
+            cursor: pointer;
+        }
+
+        .setting-row:active {
+            opacity: 0.7;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
         }
         /* =========================================
            РАЗДЕЛ КОРЗИНЫ (СОВРЕМЕННЫЙ ДИЗАЙН)
@@ -1481,10 +1824,43 @@
             transform: translateY(2px);
             box-shadow: 0 2px 10px rgba(135, 156, 113, 0.2);
         }
+        /* =========================================
+           СТИЛИ ДЛЯ ВИДЕО-ЗАСТАВКИ
+           ========================================= */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-color); /* Фон на случай если видео узкое */
+            z-index: 9999; /* Поверх всех остальных элементов */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease; /* Плавное исчезновение */
+        }
+
+        #splash-screen video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Видео красиво заполнит весь экран без искажений */
+        }
+
+        /* Класс, который скрипт добавит для скрытия заставки */
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
     </style>
 </head>
 
 <body>
+    <div id="splash-screen">
+        <video id="intro-video" autoplay muted playsinline>
+            <source src="your-video.mov" type="video/mp4">
+        </video>
+    </div>
 
     <header id="main-header" class="main-header">
         <div class="header-top">
@@ -1534,9 +1910,9 @@
                     Выберите любимый вкус и декор, <br>а мы создадим сладкий шедевр.
                 </p>
 
-                <button class="btn-primary" style="box-shadow: 0 4px 12px rgba(135, 156, 113, 0.3);">
-                    Создать торт
-                </button>
+                <button class="btn-primary" style="box-shadow: 0 4px 12px rgba(135, 156, 113, 0.3);" onclick="openCustomOrder()">
+    Создать торт
+</button>
             </div>
         </div>
 
@@ -1574,13 +1950,13 @@
                 <div class="category-icon"
                     style="background-image: url('wedding-icon.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-gold);">
                 </div>
-                <span>Ярусные</span>
+                <span>Двухэтажные</span>
             </div>
             <div class="category-item">
                 <div class="category-icon"
                     style="background-image: url('cube-icon.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-gold);">
                 </div>
-                <span>Классика</span>
+                <span>Квадратные</span>
             </div>
         </div>
 
@@ -1632,6 +2008,118 @@
             </div>
 
         </div>
+    </div>
+
+    <div id="custom-order" class="section">
+        
+        <div class="wizard-header">
+            <button class="round-btn" style="width: 36px; height: 36px; box-shadow: none; background: var(--soft-green);" onclick="closeCustomOrder()">
+                <i class="ph ph-x"></i>
+            </button>
+            <h2>Создать свой торт</h2>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-text">
+                <span id="step-counter">Шаг 1 из 4</span>
+                <span id="step-name">Для кого</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="wizard-progress" style="width: 25%;"></div>
+            </div>
+        </div>
+
+        <div class="wizard-step active" id="step-1">
+            <h3 class="step-title">Для кого готовим торт?</h3>
+            <div class="options-grid">
+                <div class="option-card" onclick="selectWizardOption('who', this)">
+                    <div class="option-icon">👩</div>
+                    <div class="option-title">Для неё</div>
+                    <div class="option-desc">Нежный декор, цветы, ягоды</div>
+                </div>
+                <div class="option-card" onclick="selectWizardOption('who', this)">
+                    <div class="option-icon">👨</div>
+                    <div class="option-title">Для него</div>
+                    <div class="option-desc">Строгий стиль, темный шоколад</div>
+                </div>
+                <div class="option-card" onclick="selectWizardOption('who', this)">
+                    <div class="option-icon">🧸</div>
+                    <div class="option-title">Детский</div>
+                    <div class="option-desc">Яркий, с любимыми героями</div>
+                </div>
+                <div class="option-card" onclick="selectWizardOption('who', this)">
+                    <div class="option-icon">🍱</div>
+                    <div class="option-title">Бенто</div>
+                    <div class="option-desc">Маленький торт-открытка</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wizard-step" id="step-2">
+            <h3 class="step-title">Выберите размер</h3>
+            <div class="options-grid single-col">
+                <div class="option-card" style="flex-direction: row; text-align: left;" onclick="selectWizardOption('size', this)">
+                    <div class="option-icon" style="font-size: 24px;">🍰</div>
+                    <div>
+                        <div class="option-title">Маленький (~1 кг)</div>
+                        <div class="option-desc">Идеально на компанию из 4-6 человек</div>
+                    </div>
+                </div>
+                <div class="option-card" style="flex-direction: row; text-align: left;" onclick="selectWizardOption('size', this)">
+                    <div class="option-icon" style="font-size: 28px;">🎂</div>
+                    <div>
+                        <div class="option-title">Средний (~2 кг)</div>
+                        <div class="option-desc">Для праздника на 10-12 человек</div>
+                    </div>
+                </div>
+                <div class="option-card" style="flex-direction: row; text-align: left;" onclick="selectWizardOption('size', this)">
+                    <div class="option-icon" style="font-size: 32px;">🎉</div>
+                    <div>
+                        <div class="option-title">Большой (от 3 кг)</div>
+                        <div class="option-desc">Крупное торжество, 15+ порций</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wizard-step" id="step-3">
+            <h3 class="step-title">Какую начинку хотите?</h3>
+            <div class="options-grid single-col">
+                <div class="option-card" style="align-items: flex-start; text-align: left;" onclick="selectWizardOption('filling', this)">
+                    <div class="option-title">🍓 Малиновый бархат</div>
+                    <div class="option-desc">Воздушный бисквит, крем-чиз и сочная малиновая прослойка. Хит продаж!</div>
+                </div>
+                <div class="option-card" style="align-items: flex-start; text-align: left;" onclick="selectWizardOption('filling', this)">
+                    <div class="option-title">🍫 Сникерс</div>
+                    <div class="option-desc">Шоколадный бисквит, домашняя соленая карамель и жареный арахис.</div>
+                </div>
+                <div class="option-card" style="align-items: flex-start; text-align: left;" onclick="selectWizardOption('filling', this)">
+                    <div class="option-title">💚 Фисташка - Малина</div>
+                    <div class="option-desc">Нежный фисташковый мусс, хрустящий слой и кислинка малины.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wizard-step" id="step-4">
+            <h3 class="step-title">Опишите пожелания</h3>
+            <textarea class="custom-textarea" placeholder="Например: Хочу торт в пастельных тонах, сверху надпись 'С Днем Рождения, мама!' и украшение из свежей клубники..."></textarea>
+            
+            <div class="file-upload-box" onclick="tg.showAlert('Тут откроется выбор фото из галереи')">
+                <i class="ph ph-image"></i>
+                <span>Прикрепить пример (фото)</span>
+                <span style="font-size: 11px; font-weight: 400; opacity: 0.7; margin-top: 4px;">Необязательно</span>
+            </div>
+        </div>
+
+        <div class="wizard-footer">
+            <button class="btn-wizard back" id="wizard-btn-back" onclick="prevWizardStep()" style="display: none;">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <button class="btn-wizard next" id="wizard-btn-next" onclick="nextWizardStep()">
+                Далее
+            </button>
+        </div>
+
     </div>
 
     <div id="product-details" class="section">
@@ -1888,11 +2376,151 @@
                 buttonElement.style.color = '';
             }, 2000);
         }
+        // =========================================
+        // ЛОГИКА ИНДИВИДУАЛЬНОГО ЗАКАЗА (WIZARD)
+        // =========================================
+        let currentWizardStep = 1;
+        const totalWizardSteps = 4;
+        const stepNames = ["Для кого", "Размер", "Начинка", "Дизайн"];
+
+        function openCustomOrder() {
+            // Скрываем главную и меню
+            document.getElementById('home').classList.remove('active');
+            document.getElementById('main-header').style.display = 'none';
+            document.getElementById('main-bottom-nav').style.display = 'none';
+            
+            // Показываем конфигуратор
+            document.getElementById('custom-order').classList.add('active');
+            
+            // Сбрасываем на 1 шаг
+            currentWizardStep = 1;
+            updateWizardUI();
+            window.scrollTo(0, 0);
+        }
+
+        function closeCustomOrder() {
+            document.getElementById('custom-order').classList.remove('active');
+            document.getElementById('main-header').style.display = 'block';
+            document.getElementById('main-bottom-nav').style.display = 'flex';
+            document.getElementById('home').classList.add('active');
+        }
+
+        function selectWizardOption(groupName, element) {
+            // Убираем active у всех карточек в текущем шаге
+            const currentStepDiv = document.getElementById(`step-${currentWizardStep}`);
+            currentStepDiv.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            // Добавляем нажатой
+            element.classList.add('active');
+            
+            // Вибрация
+            if (window.Telegram && Telegram.WebApp.HapticFeedback) {
+                Telegram.WebApp.HapticFeedback.selectionChanged();
+            }
+        }
+
+        function nextWizardStep() {
+            if (currentWizardStep < totalWizardSteps) {
+                document.getElementById(`step-${currentWizardStep}`).classList.remove('active');
+                currentWizardStep++;
+                document.getElementById(`step-${currentWizardStep}`).classList.add('active');
+                updateWizardUI();
+            } else {
+                // Это последний шаг - Отправляем заказ
+                if (window.Telegram && Telegram.WebApp.HapticFeedback) {
+                    Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+                }
+                tg.showAlert('Ваш заказ сформирован и отправлен кондитеру для расчета стоимости! 🎉');
+                setTimeout(closeCustomOrder, 2000);
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function prevWizardStep() {
+            if (currentWizardStep > 1) {
+                document.getElementById(`step-${currentWizardStep}`).classList.remove('active');
+                currentWizardStep--;
+                document.getElementById(`step-${currentWizardStep}`).classList.add('active');
+                updateWizardUI();
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function updateWizardUI() {
+            // Обновляем текст прогресса
+            document.getElementById('step-counter').innerText = `Шаг ${currentWizardStep} из ${totalWizardSteps}`;
+            document.getElementById('step-name').innerText = stepNames[currentWizardStep - 1];
+            
+            // Обновляем полосу
+            const progressPercent = (currentWizardStep / totalWizardSteps) * 100;
+            document.getElementById('wizard-progress').style.width = `${progressPercent}%`;
+
+            // Управляем кнопками
+            const backBtn = document.getElementById('wizard-btn-back');
+            const nextBtn = document.getElementById('wizard-btn-next');
+
+            if (currentWizardStep === 1) {
+                backBtn.style.display = 'none';
+            } else {
+                backBtn.style.display = 'block';
+            }
+
+            if (currentWizardStep === totalWizardSteps) {
+                nextBtn.innerText = 'Отправить заявку';
+                nextBtn.style.background = 'var(--accent-pink)'; // Акцентная кнопка в конце
+            } else {
+                nextBtn.innerText = 'Далее';
+                nextBtn.style.background = 'var(--header-bg)';
+            }
+        }
+        // =========================================
+        // НАВИГАЦИЯ ДЛЯ ВНУТРЕННИХ СТРАНИЦ ПРОФИЛЯ
+        // =========================================
+        function openProfilePage(pageId) {
+            // Скрываем все
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('main-header').style.display = 'none';
+            document.getElementById('main-bottom-nav').style.display = 'none';
+            
+            // Показываем нужную страницу
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function closeProfilePage(pageId) {
+            document.getElementById(pageId).classList.remove('active');
+            
+            // Возвращаемся в профиль
+            document.getElementById('profile').classList.add('active');
+            document.getElementById('main-bottom-nav').style.display = 'flex';
+            window.scrollTo(0, 0);
+        }
+        // =========================================
+        // ЛОГИКА ВИДЕО-ЗАСТАВКИ
+        // =========================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const splashScreen = document.getElementById('splash-screen');
+            const introVideo = document.getElementById('intro-video');
+
+            if (introVideo) {
+                // Как только видео закончится - скрываем экран
+                introVideo.addEventListener('ended', () => {
+                    splashScreen.classList.add('hidden');
+                });
+
+                setTimeout(() => {
+                    if (!splashScreen.classList.contains('hidden')) {
+                        splashScreen.classList.add('hidden');
+                    }
+                }, 4000); 
+            }
+        });
     </script>
     <div id="profile" class="section">
         <div class="profile-header">
             <div class="profile-avatar-wrapper">
-                <img src="https://ui-avatars.com/api/?name=Zarina&background=DE7E7B&color=fff" class="profile-avatar"
+                <img src="logo.jpg" class="profile-avatar"
                     alt="User">
             </div>
             <h2 class="profile-name">Зарина Бутик</h2>
@@ -1900,31 +2528,31 @@
         </div>
 
         <div class="profile-menu">
-            <div class="menu-item" onclick="tg.showAlert('История заказов пуста')">
+            <div class="menu-item" onclick="openProfilePage('orders-page')">
                 <i class="ph-fill ph-clock-counter-clockwise"></i>
                 <span>Мои заказы</span>
                 <i class="ph ph-caret-right chevron"></i>
             </div>
 
-            <div class="menu-item" onclick="switchTab('home', document.querySelector('.nav-item'))">
+            <div class="menu-item" onclick="switchTab('favorites', document.querySelectorAll('.nav-item')[1])">
                 <i class="ph-fill ph-heart"></i>
                 <span>Избранное</span>
                 <i class="ph ph-caret-right chevron"></i>
             </div>
 
-            <div class="menu-item" onclick="tg.showAlert('Адрес не установлен')">
+            <div class="menu-item" onclick="openProfilePage('addresses-page')">
                 <i class="ph-fill ph-map-pin"></i>
                 <span>Мои адреса</span>
                 <i class="ph ph-caret-right chevron"></i>
             </div>
 
-            <div class="menu-item" onclick="tg.showAlert('Управление картами скоро появится')">
+            <div class="menu-item" onclick="openProfilePage('payments-page')">
                 <i class="ph-fill ph-credit-card"></i>
                 <span>Способы оплаты</span>
                 <i class="ph ph-caret-right chevron"></i>
             </div>
 
-            <div class="menu-item" onclick="tg.showAlert('Настройки будут доступны скоро')">
+            <div class="menu-item" onclick="openProfilePage('settings-page')">
                 <i class="ph-fill ph-gear"></i>
                 <span>Настройки профиля</span>
                 <i class="ph ph-caret-right chevron"></i>
@@ -1936,6 +2564,127 @@
             </div>
         </div>
     </div>
+    <div id="orders-page" class="section">
+        <div class="subpage-header">
+            <button class="round-btn" onclick="closeProfilePage('orders-page')"><i class="ph ph-arrow-left"></i></button>
+            <h2 style="font-family: 'Montserrat', sans-serif;">Мои заказы</h2>
+        </div>
+
+        <div class="orders-tabs">
+            <div class="order-tab active">Активные</div>
+            <div class="order-tab">Завершенные</div>
+            <div class="order-tab">Отмененные</div>
+        </div>
+
+        <div class="favorites-list">
+            <div class="favorite-item">
+                <div class="favorite-image">
+                    <img src="cake1.jpg" alt="Торт">
+                </div>
+                <div class="favorite-info">
+                    <h3 class="favorite-title">Малиновый бархат</h3>
+                    <p class="favorite-variant">Торт | Кол-во: 1 шт.</p>
+                    <div class="favorite-actions-row">
+                        <div class="favorite-price">240 000 сум</div>
+                        <button class="btn-primary" style="padding: 6px 14px; font-size: 11px; border-radius: 8px;" onclick="tg.showAlert('Статус: Готовится')">
+                            О заказе
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="favorite-item">
+                <div class="favorite-image">
+                    <img src="cube-icon.png" alt="Бенто">
+                </div>
+                <div class="favorite-info">
+                    <h3 class="favorite-title">Бенто "Сюрприз"</h3>
+                    <p class="favorite-variant">Бенто | Кол-во: 2 шт.</p>
+                    <div class="favorite-actions-row">
+                        <div class="favorite-price">180 000 сум</div>
+                        <button class="btn-primary" style="padding: 6px 14px; font-size: 11px; border-radius: 8px;" onclick="tg.showAlert('Статус: В доставке')">
+                            О заказе
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="addresses-page" class="section">
+        <div class="subpage-header">
+            <button class="round-btn" onclick="closeProfilePage('addresses-page')"><i class="ph ph-arrow-left"></i></button>
+            <h2 style="font-family: 'Montserrat', sans-serif;">Мои адреса</h2>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon"><i class="ph-fill ph-house"></i></div>
+            <div class="info-card-text">
+                <div class="info-card-title">Дом</div>
+                <div class="info-card-desc">ул. Амира Темура, 14, кв. 25</div>
+            </div>
+            <i class="ph ph-pencil-simple" style="color: #A0A0A0; font-size: 20px;"></i>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon"><i class="ph-fill ph-briefcase"></i></div>
+            <div class="info-card-text">
+                <div class="info-card-title">Работа</div>
+                <div class="info-card-desc">БЦ "Самарканд", 4 этаж, офис 42</div>
+            </div>
+            <i class="ph ph-pencil-simple" style="color: #A0A0A0; font-size: 20px;"></i>
+        </div>
+
+        <div class="btn-add-new" onclick="tg.showAlert('Открытие карты...')">
+            <i class="ph ph-plus-circle"></i> Добавить новый адрес
+        </div>
+    </div>
+
+    <div id="payments-page" class="section">
+        <div class="subpage-header">
+            <button class="round-btn" onclick="closeProfilePage('payments-page')"><i class="ph ph-arrow-left"></i></button>
+            <h2 style="font-family: 'Montserrat', sans-serif;">Способы оплаты</h2>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon" style="background: #1C1C1E; color: white;"><i class="ph-fill ph-credit-card"></i></div>
+            <div class="info-card-text">
+                <div class="info-card-title">Uzcard **** 1234</div>
+                <div class="info-card-desc">Основная карта</div>
+            </div>
+            <i class="ph-fill ph-check-circle" style="color: var(--header-bg); font-size: 24px;"></i>
+        </div>
+
+        <div class="btn-add-new" onclick="tg.showAlert('Интеграция с платежной системой')">
+            <i class="ph ph-plus-circle"></i> Привязать новую карту
+        </div>
+    </div>
+
+    <div id="settings-page" class="section">
+        <div class="subpage-header">
+            <button class="round-btn" onclick="closeProfilePage('settings-page')"><i class="ph ph-arrow-left"></i></button>
+            <h2 style="font-family: 'Montserrat', sans-serif;">Настройки</h2>
+        </div>
+
+        <div style="background: white; margin: 0 20px; border-radius: 20px; padding: 0 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+            <div class="setting-row">
+                <span style="font-weight: 600;">Push-уведомления</span>
+                <i class="ph-fill ph-toggle-right" style="color: var(--header-bg); font-size: 32px;"></i>
+            </div>
+            <div class="setting-row">
+                <span style="font-weight: 600;">Скидки и акции</span>
+                <i class="ph-fill ph-toggle-right" style="color: var(--header-bg); font-size: 32px;"></i>
+            </div>
+            <div class="setting-row" onclick="tg.showAlert('Выбор языка')">
+                <span style="font-weight: 600;">Язык приложения</span>
+                <span style="color: var(--text-light); font-weight: 500;">Русский <i class="ph ph-caret-right"></i></span>
+            </div>
+            <div class="setting-row" style="color: #FF3B30;" onclick="tg.showAlert('Подтверждение удаления')">
+                <span style="font-weight: 600;">Удалить аккаунт</span>
+            </div>
+        </div>
+    </div>
+
     <div id="chat" class="section">
 
         <div class="chat-header">
@@ -1965,7 +2714,7 @@
 
             <div class="message received">
                 <div class="message-bubble">
-                    Сложные многоярусные торты лучше заказывать за 3-4 дня. Бенто-торты мы можем приготовить день в
+                    Сложные двухэтажные торты лучше заказывать за 3-4 дня. Бенто-торты мы можем приготовить день в
                     день! 🍰
                 </div>
                 <div class="message-time">10:46</div>
